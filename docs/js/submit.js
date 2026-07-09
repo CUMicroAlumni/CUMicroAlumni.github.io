@@ -45,12 +45,21 @@ document.addEventListener("click", (e) => {
 });
 function hideResults() { cityResults.classList.add("hidden"); cityResults.innerHTML = ""; }
 
+// Settlement / administrative place types we accept (some big cities like Tokyo
+// are tagged place=province, so we can't restrict to city/town/village only).
+const PLACE_OK = {
+  city: 1, town: 1, village: 1, hamlet: 1, municipality: 1, borough: 1,
+  suburb: 1, province: 1, state: 1, region: 1, county: 1, district: 1, locality: 1
+};
+
 function searchCities(q) {
-  const url = "https://photon.komoot.io/api/?limit=6&lang=en"
-    + "&osm_tag=place:city&osm_tag=place:town&osm_tag=place:village"
-    + "&q=" + encodeURIComponent(q);
+  const url = "https://photon.komoot.io/api/?limit=15&lang=en&q=" + encodeURIComponent(q);
   fetch(url).then((r) => r.json()).then((data) => {
-    const feats = (data && data.features) || [];
+    let all = (data && data.features) || [];
+    // Keep real places (drop stations, stadiums, airports, etc.).
+    let feats = all.filter((f) => { const p = f.properties || {}; return p.osm_key === "place" && PLACE_OK[p.osm_value]; });
+    if (!feats.length) feats = all.filter((f) => (f.properties || {}).osm_key === "place");
+    feats = feats.slice(0, 6);
     if (!feats.length) {
       cityResults.innerHTML = '<div class="ac-empty">No matches — you can still type the name and drop a pin on the map.</div>';
       cityResults.classList.remove("hidden");
