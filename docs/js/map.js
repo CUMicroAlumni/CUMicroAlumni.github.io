@@ -1,6 +1,6 @@
 // Student-facing map: aggregated (identity-free) workplace markers.
 const map = L.map("map").setView([15.5, 100.8], 6);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+L.tileLayer("https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors", maxZoom: 18,
 }).addTo(map);
 
