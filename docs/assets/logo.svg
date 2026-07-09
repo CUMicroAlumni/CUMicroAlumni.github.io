@@ -1,0 +1,15 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CU Microbiology">
+  <circle cx="32" cy="32" r="30" fill="#FFD21E"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#F2B705" stroke-width="2"/>
+  <g stroke="#4C9A3F" stroke-width="3" stroke-linecap="round">
+    <line x1="30" y1="33" x2="44" y2="23"/>
+    <line x1="30" y1="33" x2="45" y2="43"/>
+    <line x1="30" y1="33" x2="23" y2="20"/>
+  </g>
+  <circle cx="44" cy="23" r="5" fill="#4C9A3F"/>
+  <circle cx="45" cy="43" r="4" fill="#3B7A3B"/>
+  <circle cx="23" cy="20" r="3.5" fill="#6FBF5B"/>
+  <circle cx="30" cy="33" r="6.5" fill="#E9518A"/>
+  <circle cx="23" cy="45" r="5.5" fill="#E9518A"/>
+  <circle cx="18" cy="40" r="2.6" fill="#F19FBF"/>
+</svg>

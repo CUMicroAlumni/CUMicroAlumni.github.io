@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumni Map · CU Microbiology</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="CU Microbiology" />
+      <div>
+        <div class="title">CU Microbiology Alumni</div>
+        <div class="sub">Faculty of Science · 50th Anniversary</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Dashboard</a>
+      <a href="map.html" class="active">Map</a>
+      <a href="submit.html">Add my workplace</a>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <div class="layout">
+    <div id="map"></div>
+    <aside class="sidebar">
+      <h2>Where our graduates work</h2>
+      <p class="hint">
+        Each marker is an employer where one or more alumni work. Click a marker for
+        the roles, sector and location. <strong>No personal identities are shown or stored</strong>.
+      </p>
+      <div id="detail"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/compute.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

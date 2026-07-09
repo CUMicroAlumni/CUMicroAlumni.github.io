@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add my workplace · CU Microbiology</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.jpg" alt="CU Microbiology" />
+      <div>
+        <div class="title">CU Microbiology Alumni</div>
+        <div class="sub">Faculty of Science · 50th Anniversary</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="index.html">Dashboard</a>
+      <a href="map.html">Map</a>
+      <a href="submit.html" class="active">Add my workplace</a>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main class="page form-wrap">
+    <div class="page-head">
+      <h1>Add my workplace</h1>
+      <p>For former students of the Department of Microbiology.</p>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="card" id="verifyCard">
+      <h2>Step 1 · Verify you're a graduate <span class="step-badge" id="s1badge">required</span></h2>
+      <p class="hint" style="margin-top:.5rem">
+        Enter your full name <strong>exactly as on your official department records</strong>.
+        It's used only to confirm you're a former student — your name is
+        <strong>never saved</strong> with your workplace or shown on the site.
+      </p>
+      <label for="name">Full name</label>
+      <input id="name" type="text" placeholder="e.g. Somchai Jaidee" autocomplete="off" />
+      <button class="btn" id="verifyBtn">Verify my name</button>
+      <div id="verifyMsg"></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card hidden" id="submitCard">
+      <h2>Step 2 · Your position &amp; workplace <span class="step-badge ok">verified</span></h2>
+      <p class="hint" style="margin-top:.5rem">Only the details below are published — nothing that identifies you.</p>
+
+      <label for="position">Position / role *</label>
+      <select id="position">
+        <option value="">Select your position…</option>
+        <option>Professor / Lecturer</option>
+        <option>Research Scientist</option>
+        <option>Microbiologist</option>
+        <option>Clinical Microbiologist</option>
+        <option>Quality Assurance / Quality Control</option>
+        <option>Data Scientist / Bioinformatician</option>
+        <option>Medical / Lab Technologist</option>
+        <option>Regulatory Affairs</option>
+        <option>Sales / Technical Support</option>
+        <option>Product / R&D Specialist</option>
+        <option>Entrepreneur / Business Owner</option>
+        <option>Government / Public Health Officer</option>
+        <option value="__other__">Other (specify)…</option>
+      </select>
+      <input id="positionOther" class="hidden" type="text" maxlength="60" placeholder="Type your position" style="margin-top:.5rem" />
+
+      <label for="companyName">Company / organization *</label>
+      <input id="companyName" type="text" placeholder="e.g. BioGenix Laboratories" />
+
+      <label for="sector">Sector</label>
+      <select id="sector">
+        <option>Pharmaceutical / Vaccines</option>
+        <option>Industrial Biotech / Enzymes</option>
+        <option>Food &amp; Beverage</option>
+        <option>Government / Public Health</option>
+        <option>Hospital / Clinical Lab</option>
+        <option>Academia / Research Institute</option>
+        <option>Agriculture / Environmental</option>
+        <option>Diagnostics</option>
+        <option>Other</option>
+      </select>
+
+      <label for="cityInput">Where you work — city *</label>
+      <div class="ac-wrap">
+        <input id="cityInput" type="text" autocomplete="off" placeholder="Start typing any city in the world…" />
+        <div id="cityResults" class="ac-results hidden"></div>
+      </div>
+      <input id="country" type="text" placeholder="Country (fills in automatically)" style="margin-top:.6rem" readonly />
+
+      <label for="gradYearBucket">When did you graduate? (kept coarse for privacy)</label>
+      <select id="gradYearBucket">
+        <option value="">Prefer not to say</option>
+        <option>before 2010</option><option>2010-2014</option><option>2015-2017</option>
+        <option>2018-2020</option><option>2021-2023</option><option>2024-2026</option>
+      </select>
+
+      <label for="note">What do you work on? (optional, no personal details)</label>
+      <textarea id="note" maxlength="300" placeholder="e.g. Microbial QC for vaccine production."></textarea>
+
+      <label>Pin the workplace location on the map *</label>
+      <div id="pickMap"></div>
+      <p class="hint" id="coordLabel" style="margin-top:.4rem">Click the map to drop a pin.</p>
+
+      <button class="btn pink" id="submitBtn">Publish to the map (anonymously)</button>
+      <div id="submitMsg"></div>
+
+      <div class="privacy-note">
+        <strong>Published:</strong> position, company, sector, province/city, coarse graduation range, map pin.
+        <strong>Never stored or shown:</strong> your name, email, or exact graduation date.
+        Entries at the same company are grouped so no single person can be picked out.
+        Submitting again later simply <strong>updates your single entry</strong> — we recognise a
+        repeat submission through a private one-way code, never a stored name.
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/compute.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/submit.js"></script>
+</body>
+</html>
