@@ -139,6 +139,8 @@ nav.tabs a.active { background: var(--navy); color: #fff; box-shadow: var(--shad
 .sidebar h2 { font-size: 0.95rem; margin: 0 0 0.4rem; }
 .hint { color: var(--muted); font-size: 0.83rem; line-height: 1.5; }
 .detail-card { border: 1px solid var(--line); border-radius: 14px; padding: 1rem; margin-top: 0.8rem; background: var(--bg-soft); }
+.detail-loc { padding: 0.2rem 0 0.1rem; }
+.detail-loc strong { font-size: 0.95rem; }
 .detail-card h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--navy); }
 .detail-row { font-size: 0.84rem; margin: 0.32rem 0; }
 .detail-row .k { color: var(--muted); }

@@ -4,30 +4,37 @@ window.COMPUTE = (function () {
   function r4(n) { return Math.round(Number(n) * 1e4) / 1e4; }
 
   function computeWorkplaces(entries) {
-    var groups = {};
+    var locs = {};
     entries.forEach(function (e) {
-      var key = e.companyName + "|" + r4(e.lat) + "|" + r4(e.lng);
-      var g = groups[key];
-      if (!g) {
-        g = groups[key] = {
-          companyName: e.companyName, sector: e.sector,
-          city: e.city, province: e.province, country: e.country || "Thailand",
-          lat: Number(e.lat), lng: Number(e.lng),
-          alumniCount: 0, positions: {}, yearBuckets: {}, notes: []
+      var lat = Number(e.lat), lng = Number(e.lng);
+      var lkey = r4(lat) + "|" + r4(lng);
+      var loc = locs[lkey];
+      if (!loc) {
+        loc = locs[lkey] = {
+          lat: lat, lng: lng, city: e.city, province: e.province, country: e.country || "Thailand",
+          alumniCount: 0, companies: {}
         };
       }
-      g.alumniCount++;
+      loc.alumniCount++;
+      var c = loc.companies[e.companyName];
+      if (!c) { c = loc.companies[e.companyName] = { companyName: e.companyName, sector: e.sector, alumniCount: 0, positions: {}, yearBuckets: {}, notes: [] }; }
+      c.alumniCount++;
       var p = e.position || "Other";
-      g.positions[p] = (g.positions[p] || 0) + 1;
-      if (e.gradYearBucket) g.yearBuckets[e.gradYearBucket] = true;
-      if (e.note) g.notes.push(e.note);
+      c.positions[p] = (c.positions[p] || 0) + 1;
+      if (e.gradYearBucket) c.yearBuckets[e.gradYearBucket] = true;
+      if (e.note) c.notes.push(e.note);
     });
-    return Object.keys(groups).map(function (k) {
-      var g = groups[k];
-      g.yearBuckets = Object.keys(g.yearBuckets).sort();
-      return g;
-    }).sort(function (a, b) {
-      return a.companyName.toLowerCase() < b.companyName.toLowerCase() ? -1 : 1;
+    return Object.keys(locs).map(function (k) {
+      var loc = locs[k], companies = [];
+      Object.keys(loc.companies).forEach(function (cn) {
+        var c = loc.companies[cn];
+        c.yearBuckets = Object.keys(c.yearBuckets).sort();
+        companies.push(c);
+      });
+      companies.sort(function (a, b) { return b.alumniCount - a.alumniCount || (a.companyName.toLowerCase() < b.companyName.toLowerCase() ? -1 : 1); });
+      loc.companies = companies;
+      loc.companyCount = companies.length;
+      return loc;
     });
   }
 

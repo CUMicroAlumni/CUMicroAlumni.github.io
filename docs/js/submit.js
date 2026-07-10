@@ -123,7 +123,7 @@ $("name").addEventListener("keydown", (e) => { if (e.key === "Enter") $("verifyB
 function initPickMap() {
   if (pickMap) { setTimeout(() => pickMap.invalidateSize(), 100); return; }
   pickMap = L.map("pickMap").setView([15.5, 100.8], 5);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap contributors", maxZoom: 18,
   }).addTo(pickMap);
   setTimeout(() => pickMap.invalidateSize(), 150);

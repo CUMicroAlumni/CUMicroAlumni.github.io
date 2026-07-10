@@ -1,6 +1,6 @@
 // Student-facing map: aggregated (identity-free) workplace markers.
 const map = L.map("map").setView([15.5, 100.8], 6);
-L.tileLayer("https://{s}.tile.openstreetmap.de/{z}/{x}/{y}.png", {
+L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
   attribution: "&copy; OpenStreetMap contributors", maxZoom: 18,
 }).addTo(map);
 
@@ -14,17 +14,25 @@ function positionsHtml(positions) {
   return Object.entries(positions).sort((a, b) => b[1] - a[1])
     .map(([r, n]) => `<span class="chip">${esc(r)}${n > 1 ? " ×" + n : ""}</span>`).join(" ");
 }
-function showDetail(w) {
-  detailEl.innerHTML = `
+function locationLabel(w) {
+  return [w.city, w.province, w.country].filter(Boolean).map(esc).join(", ") || "Location";
+}
+function companyCardHtml(c) {
+  return `
     <div class="detail-card">
-      <h3>${esc(w.companyName)}</h3>
-      <div class="detail-row"><span class="k">Sector:</span> ${esc(w.sector)}</div>
-      <div class="detail-row"><span class="k">Location:</span> ${esc(w.city)}${w.city && w.province ? ", " : ""}${esc(w.province)}${w.country ? ", " + esc(w.country) : ""}</div>
-      <div class="detail-row"><span class="k">Alumni here:</span> ${w.alumniCount}</div>
-      <div class="detail-row"><span class="k">Positions:</span><br/>${positionsHtml(w.positions)}</div>
-      ${w.yearBuckets && w.yearBuckets.length ? `<div class="detail-row"><span class="k">Graduated:</span> ${w.yearBuckets.map(esc).join(", ")}</div>` : ""}
-      ${w.notes && w.notes.length ? `<div class="detail-row"><span class="k">What they do:</span><br/>${w.notes.map((n) => "• " + esc(n)).join("<br/>")}</div>` : ""}
+      <h3>${esc(c.companyName)}</h3>
+      <div class="detail-row"><span class="k">Sector:</span> ${esc(c.sector)}</div>
+      <div class="detail-row"><span class="k">Alumni here:</span> ${c.alumniCount}</div>
+      <div class="detail-row"><span class="k">Positions:</span><br/>${positionsHtml(c.positions)}</div>
+      ${c.yearBuckets && c.yearBuckets.length ? `<div class="detail-row"><span class="k">Graduated:</span> ${c.yearBuckets.map(esc).join(", ")}</div>` : ""}
+      ${c.notes && c.notes.length ? `<div class="detail-row"><span class="k">What they do:</span><br/>${c.notes.map((n) => "• " + esc(n)).join("<br/>")}</div>` : ""}
     </div>`;
+}
+function showDetail(w) {
+  detailEl.innerHTML =
+    `<div class="detail-loc"><strong>${locationLabel(w)}</strong><br/>
+      <span class="hint">${w.companyCount} employer${w.companyCount > 1 ? "s" : ""} · ${w.alumniCount} alum${w.alumniCount > 1 ? "ni" : ""}</span></div>` +
+    w.companies.map(companyCardHtml).join("");
 }
 function showBanner() {
   const b = document.getElementById("banner");
@@ -43,7 +51,8 @@ async function load() {
   list.forEach((w) => {
     if (w.lat == null || w.lng == null) return;
     const marker = L.marker([w.lat, w.lng]).addTo(map);
-    marker.bindPopup(`<strong>${esc(w.companyName)}</strong><br/>${esc(w.city)}${w.province ? ", " + esc(w.province) : ""}<br/>${w.alumniCount} alum${w.alumniCount > 1 ? "ni" : ""}`);
+    const head = w.companyCount === 1 ? esc(w.companies[0].companyName) : `${w.companyCount} employers`;
+    marker.bindPopup(`<strong>${head}</strong><br/>${locationLabel(w)}<br/>${w.alumniCount} alum${w.alumniCount > 1 ? "ni" : ""}`);
     marker.on("click", () => showDetail(w));
     bounds.push([w.lat, w.lng]);
   });
